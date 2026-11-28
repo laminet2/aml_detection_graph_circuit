@@ -1,0 +1,14 @@
+# Données (jamais versionnées, sauf l'arborescence)
+donnees/**
+!donnees/**/
+!donnees/**/.gitkeep
+
+# Environnement Python
+env/
+__pycache__/
+.ipynb_checkpoints/
+
+# Fichiers de données
+*.parquet
+*.csv
+*.zip

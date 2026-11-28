@@ -1,0 +1,146 @@
+# Structure du projet : détection du blanchiment, du compte au circuit
+
+> Projet de certificat en data science. Données **publiques uniquement** (IBM AMLworld, SAML-D).
+> Aucune donnée d'entreprise. Rédigé le 27/11/2026.
+
+---
+
+## 1. La question
+
+> **Regarder le circuit de l'argent améliore-t-il la détection du blanchiment,
+> par rapport à l'analyse compte par compte, sans étiquettes pour apprendre ?**
+
+Sous-questions :
+1. Une méthode **non supervisée et explicable** retrouve-t-elle les comptes impliqués dans du blanchiment ?
+2. Quels **schémas** (éventail, cycle, dispersion-regroupement, relais…) retrouve-t-elle, lesquels rate-t-elle ?
+3. Que **gagne-t-on** en ajoutant les informations du graphe (chemins, formes, voisinage) ?
+4. À quelle distance est-on d'un modèle **supervisé** (plafond de comparaison) ?
+5. La méthode est-elle **transposable** d'un jeu de données à l'autre sans réécriture ?
+
+## 2. Les données
+
+| Jeu | Rôle | Étiquettes utilisées pour |
+|---|---|---|
+| **IBM AMLworld HI-Small** (~5 M transactions) | jeu principal du graphe : schémas décrits tentative par tentative | évaluation seulement |
+| **SAML-D** (~9,5 M transactions, typologies nommées) | second jeu : vérifier la transposabilité, détail par typologie | évaluation seulement |
+| *Berka (option)* | données réelles sans étiquettes, injection de cas synthétiques | — |
+
+**Règle d'or : les étiquettes ne servent jamais à construire le score**, uniquement à le mesurer
+(sauf le modèle supervisé de comparaison, présenté à part).
+
+## 3. Les deux axes
+
+```
+            Transactions (format commun, « modèle pivot »)
+                         │
+        ┌────────────────┴────────────────┐
+        ▼                                 ▼
+  AXE 1 : LE COMPTE                 AXE 2 : LE CIRCUIT
+  suivi de chaque entrée            suivi de l'argent de compte en compte
+  (premier entré, premier sorti)    chemins A → B → C (délai, montant conservé)
+  règle passerelle                  formes : cycles, éventails, relais
+  profil lisible + pairs            groupes de comptes (option)
+  score non supervisé               variables de graphe par compte
+        │                                 │
+        └──────────────┬──────────────────┘
+                       ▼
+         SCORE COMBINÉ  (compte + graphe)
+                       ▼
+         ÉVALUATION : avec / sans graphe, par schéma, stabilité, sensibilité
+                       ▼
+         EXPLICATIONS en phrases  +  plafond supervisé (option : GNN)
+```
+
+## 4. Organisation du code
+
+```
+detection_blanchiment/
+  lbc/
+    pivot.py           schéma commun (colonnes, types, contrôles)
+    adaptateurs/
+      amlworld.py      AMLworld → pivot (+ lecture du fichier des schémas)
+      saml_d.py        SAML-D → pivot
+    qualite.py         rapport de complétude (doublons, dates, montants, couverture)
+    episodes.py        file « premier entré, premier sorti » par compte, règle passerelle
+    circuits.py        suivi inter-comptes, chemins, cycles, éventails, relais
+    profils.py         variables par compte, groupes de pairs
+    score.py           queues orientées (type ECOD), Isolation Forest, LOF, kNN, combinaison
+    evaluation.py      étiquettes compte / tentative, métriques, stabilité, sensibilité
+    explications.py    raisons en phrases
+    graphiques.py      style commun des figures
+  notebooks/           un notebook = une étape (ci-dessous)
+  tests/               tests unitaires sur petits cas faits à la main
+  donnees/             brut / pivot / resultats (jamais versionné)
+  rapport/  soutenance/
+```
+
+Le code vit dans `lbc/` ; les notebooks l'appellent et racontent.
+
+## 5. Les notebooks
+
+| N° | Notebook | Contenu | Sortie |
+|---|---|---|---|
+| 00 | `00_exploration` | ce que contiennent les jeux : volumes, dates, formats de paiement, schémas, déséquilibre | constats |
+| 01 | `01_pivot_qualite` | adaptateurs → modèle pivot ; rapport de complétude | `pivot/*.parquet` |
+| 02 | `02_episodes_passerelle` | devenir de chaque entrée ; règle passerelle ; référence n° 1 | épisodes, alertes règle |
+| 03 | `03_score_comptes` | profils, pairs, 4 méthodes non supervisées ; **mesure sans graphe** | score axe 1 |
+| 04 | `04_circuits` | suivi inter-comptes, chemins, formes, (groupes) ; comparaison aux tentatives réelles | variables de graphe |
+| 05 | `05_score_combine` | score axe 1 + graphe ; **mesure du gain** | score final |
+| 06 | `06_transposition_saml_d` | même chaîne sur SAML-D, sans réglage nouveau | tableau comparatif |
+| 07 | `07_plafond_supervise` *(option)* | modèle supervisé (gradient boosting, puis GNN si le temps le permet) | plafond |
+| 08 | `08_synthese` | figures et tableaux du rapport | rapport |
+
+## 6. Protocole d'évaluation
+
+**Unité évaluée**
+- *Compte* : suspect s'il participe à au moins une transaction étiquetée blanchiment.
+- *Tentative* (AMLworld) : retrouvée si au moins k de ses comptes sont dans le haut du classement.
+
+**Découpage dans le temps** : les réglages (seuils, poids) sont choisis sur la première période,
+les résultats annoncés sur la seconde. Cela évite de régler la méthode sur ce qu'on mesure.
+
+**Métriques**
+- aire sous la courbe précision-rappel (adaptée à ~0,1 % de positifs) ;
+- précision et rappel sur les 100 / 500 premiers comptes (ce qu'un analyste peut réellement revoir) ;
+- rappel **par schéma / typologie** ;
+- part des tentatives retrouvées en entier.
+
+**Références de comparaison** : hasard, règle passerelle seule, chaque méthode seule, combinaison.
+
+**Robustesse** : stabilité selon la graine, sensibilité aux seuils (1 M, 80 %, 30 j… adaptés aux devises),
+intervalles de confiance par rééchantillonnage.
+
+## 7. Résultats attendus pour la soutenance
+
+1. Un tableau : *règle* / *score compte* / *score compte + graphe* / *supervisé*, sur les deux jeux.
+2. Une figure : rappel par schéma, avec et sans graphe.
+3. Trois cas commentés : un circuit bien retrouvé, un cas raté (et pourquoi), un faux positif.
+4. Une alerte type avec ses raisons en phrases.
+5. Les limites : données synthétiques, déséquilibre, ce qui ne se transposerait pas à une vraie institution.
+
+## 8. Risques et parades
+
+| Risque | Parade |
+|---|---|
+| Volumes (5 à 10 M lignes) | DuckDB / Polars, Parquet, calculs par compte |
+| L'axe 2 double le travail | socle obligatoire : chemins + formes + variables de graphe ; groupes et GNN en option |
+| Données synthétiques « trop faciles » | le dire ; montrer les schémas ratés ; transposition sur un 2e jeu |
+| Fuite d'information par les étiquettes | étiquettes hors du score ; découpage temporel |
+| Monnaies multiples (AMLworld) | conversion en une devise de référence avant tout seuil |
+
+## 9. Planning (en semaines, à caler sur la date de soutenance)
+
+| Semaine | Travail |
+|---|---|
+| 1 | 00 exploration, 01 pivot + qualité |
+| 2 | 02 épisodes + règle, 03 score comptes et première mesure |
+| 3 | 04 circuits |
+| 4 | 05 score combiné, 06 transposition SAML-D |
+| 5 | 07 option supervisée, 08 synthèse, rédaction du rapport |
+| 6 | soutenance : diapositives, répétition |
+
+## 10. Reprise du travail antérieur
+
+La méthode (suivi des entrées, règle passerelle, pairs, queues orientées + Isolation Forest, raisons en phrases)
+est reprise d'une étude interne antérieure, **réécrite ici** pour le modèle pivot.
+Aucune donnée ni aucun résultat de cette étude n'est utilisé.
