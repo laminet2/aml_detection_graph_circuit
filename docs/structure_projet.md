@@ -1,6 +1,8 @@
-# Structure du projet : détection du blanchiment, du compte au circuit
+# Structure du projet : du compte au circuit, détecter le blanchiment d'argent sans exemples étiquetés
 
-> Projet de certificat en data science. Données **publiques uniquement** (IBM AMLworld, SAML-D).
+> *Application aux établissements financiers de l'UEMOA.*
+> Projet de certificat en data science. Données **publiques uniquement** (IBM AMLworld, SAML-D, puis un jeu
+> synthétique calibré UEMOA généré avec AMLGentex — voir `reports/Données LBC zone UEMOA.md`).
 > Aucune donnée d'entreprise. Rédigé le 27/11/2026.
 
 ---
@@ -56,6 +58,7 @@ Sous-questions :
 ```
 detection_blanchiment/
   lbc/
+    import_donnees.py  téléchargement Kaggle, conversion CSV → Parquet, manifeste
     pivot.py           schéma commun (colonnes, types, contrôles)
     adaptateurs/
       amlworld.py      AMLworld → pivot (+ lecture du fichier des schémas)
@@ -80,15 +83,17 @@ Le code vit dans `lbc/` ; les notebooks l'appellent et racontent.
 
 | N° | Notebook | Contenu | Sortie |
 |---|---|---|---|
-| 00 | `00_exploration` | ce que contiennent les jeux : volumes, dates, formats de paiement, schémas, déséquilibre | constats |
-| 01 | `01_pivot_qualite` | adaptateurs → modèle pivot ; rapport de complétude | `pivot/*.parquet` |
-| 02 | `02_episodes_passerelle` | devenir de chaque entrée ; règle passerelle ; référence n° 1 | épisodes, alertes règle |
-| 03 | `03_score_comptes` | profils, pairs, 4 méthodes non supervisées ; **mesure sans graphe** | score axe 1 |
-| 04 | `04_circuits` | suivi inter-comptes, chemins, formes, (groupes) ; comparaison aux tentatives réelles | variables de graphe |
-| 05 | `05_score_combine` | score axe 1 + graphe ; **mesure du gain** | score final |
-| 06 | `06_transposition_saml_d` | même chaîne sur SAML-D, sans réglage nouveau | tableau comparatif |
-| 07 | `07_plafond_supervise` *(option)* | modèle supervisé (gradient boosting, puis GNN si le temps le permet) | plafond |
-| 08 | `08_synthese` | figures et tableaux du rapport | rapport |
+| 00 | `00_import_donnees` ✅ | téléchargement Kaggle visible, conversion fidèle CSV → Parquet, contrôles, manifeste | `brut/*/*.parquet`, `brut/manifeste_import.json` |
+| 01 | `01_exploration` | ce que contiennent les jeux : volumes, dates, formats de paiement, schémas, déséquilibre | constats |
+| 02 | `02_pivot_qualite` | adaptateurs → modèle pivot ; rapport de complétude | `pivot/*.parquet` |
+| 03 | `03_episodes_passerelle` | devenir de chaque entrée ; règle passerelle ; référence n° 1 | épisodes, alertes règle |
+| 04 | `04_score_comptes` | profils, pairs, 4 méthodes non supervisées ; **mesure sans graphe** | score axe 1 |
+| 05 | `05_circuits` | suivi inter-comptes, chemins, formes, (groupes) ; comparaison aux tentatives réelles | variables de graphe |
+| 06 | `06_score_combine` | score axe 1 + graphe ; **mesure du gain** | score final |
+| 07 | `07_transposition_saml_d` | même chaîne sur SAML-D, sans réglage nouveau | tableau comparatif |
+| 08 | `08_test_uemoa` | jeu synthétique calibré UEMOA (AMLGentex), méthode figée | test final |
+| 09 | `09_plafond_supervise` *(option)* | modèle supervisé (gradient boosting) | plafond |
+| 10 | `10_synthese` | figures et tableaux du rapport | rapport |
 
 ## 6. Protocole d'évaluation
 
@@ -132,11 +137,11 @@ intervalles de confiance par rééchantillonnage.
 
 | Semaine | Travail |
 |---|---|
-| 1 | 00 exploration, 01 pivot + qualité |
-| 2 | 02 épisodes + règle, 03 score comptes et première mesure |
-| 3 | 04 circuits |
-| 4 | 05 score combiné, 06 transposition SAML-D |
-| 5 | 07 option supervisée, 08 synthèse, rédaction du rapport |
+| 1 | 00 import ✅, 01 exploration, 02 pivot + qualité |
+| 2 | 03 épisodes + règle, 04 score comptes et première mesure |
+| 3 | 05 circuits |
+| 4 | 06 score combiné, 07 transposition SAML-D, 08 test UEMOA |
+| 5 | 09 option supervisée, 10 synthèse, rédaction du rapport |
 | 6 | soutenance : diapositives, répétition |
 
 ## 10. Reprise du travail antérieur

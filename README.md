@@ -1,4 +1,6 @@
-# Détection du blanchiment d'argent sur données publiques
+# Du compte au circuit : détecter le blanchiment d'argent sans exemples étiquetés
+
+*Application aux établissements financiers de l'UEMOA*
 
 Projet de certificat en science des données.
 
@@ -8,15 +10,6 @@ de l'argent** d'un compte à l'autre. Les étiquettes des jeux synthétiques ser
 évaluer les résultats, jamais à entraîner.
 
 Seules des données **publiques et synthétiques** sont utilisées : IBM AMLworld et SAML-D.
-
-## Installation (Windows)
-
-```powershell
-py -3.12 -m venv env
-env\Scripts\python.exe -m pip install -r requirements.txt
-env\Scripts\python.exe -m ipykernel install --user --name detection_blanchiment --display-name "Python 3 (detection_blanchiment)"
-env\Scripts\jupyter-lab.exe
-```
 
 Téléchargement des données (accès anonyme aux jeux publics Kaggle, via `kagglehub`) : voir
 `docs/examen_donnees.md` pour les fichiers retenus et leur description.

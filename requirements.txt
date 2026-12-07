@@ -26,5 +26,6 @@ ipykernel
 
 # Données Kaggle, utilitaires, tests
 kagglehub
+truststore  # HTTPS vérifié par le magasin de certificats Windows (réseau d'entreprise)
 tqdm
 pytest
