@@ -59,6 +59,7 @@ Sous-questions :
 detection_blanchiment/
   lbc/
     import_donnees.py  téléchargement Kaggle, conversion CSV → Parquet, manifeste
+    exploration.py     taux par modalité, activité et étiquettes par compte
     pivot.py           schéma commun (colonnes, types, contrôles)
     adaptateurs/
       amlworld.py      AMLworld → pivot (+ lecture du fichier des schémas)
@@ -84,7 +85,7 @@ Le code vit dans `lbc/` ; les notebooks l'appellent et racontent.
 | N° | Notebook | Contenu | Sortie |
 |---|---|---|---|
 | 00 | `00_import_donnees` ✅ | téléchargement Kaggle visible, conversion fidèle CSV → Parquet, contrôles, manifeste | `brut/*/*.parquet`, `brut/manifeste_import.json` |
-| 01 | `01_exploration` | ce que contiennent les jeux : volumes, dates, formats de paiement, schémas, déséquilibre | constats |
+| 01 | `01_exploration` ✅ | ce que contiennent les jeux : volumes, dates, formats de paiement, schémas, déséquilibre ; raccourcis repérés (ACH, jours 11-18, comptes géants) | constats, `rapport/figures/01_*.png` |
 | 02 | `02_pivot_qualite` | adaptateurs → modèle pivot ; rapport de complétude | `pivot/*.parquet` |
 | 03 | `03_episodes_passerelle` | devenir de chaque entrée ; règle passerelle ; référence n° 1 | épisodes, alertes règle |
 | 04 | `04_score_comptes` | profils, pairs, 4 méthodes non supervisées ; **mesure sans graphe** | score axe 1 |
@@ -103,6 +104,9 @@ Le code vit dans `lbc/` ; les notebooks l'appellent et racontent.
 
 **Découpage dans le temps** : les réglages (seuils, poids) sont choisis sur la première période,
 les résultats annoncés sur la seconde. Cela évite de régler la méthode sur ce qu'on mesure.
+*AMLworld* : l'activité normale s'arrête le 10/09 ; du 11 au 18, il ne reste que des fins de tentatives
+(59 % de blanchiment, constat A1 du notebook 01). La coupure se fait **à l'intérieur du 1er-10/09** et les
+jours 11-18 sont traités à part, pour ne pas gonfler les scores. Modalités fixées au notebook 02.
 
 **Métriques**
 - aire sous la courbe précision-rappel (adaptée à ~0,1 % de positifs) ;
@@ -127,7 +131,7 @@ intervalles de confiance par rééchantillonnage.
 
 | Risque | Parade |
 |---|---|
-| Volumes (5 à 10 M lignes) | DuckDB / Polars, Parquet, calculs par compte |
+| Volumes (5 à 10 M lignes), PC de 8 Go | Parquet ; **pandas** pour l'exploration et tout ce qui est au niveau du compte ; **Polars** dans `lbc/` pour les calculs lourds sur les transactions (03 épisodes, 05 circuits), qui renvoient des tableaux pandas. Fermer Chrome avant d'exécuter. |
 | L'axe 2 double le travail | socle obligatoire : chemins + formes + variables de graphe ; groupes et GNN en option |
 | Données synthétiques « trop faciles » | le dire ; montrer les schémas ratés ; transposition sur un 2e jeu |
 | Fuite d'information par les étiquettes | étiquettes hors du score ; découpage temporel |
@@ -137,7 +141,7 @@ intervalles de confiance par rééchantillonnage.
 
 | Semaine | Travail |
 |---|---|
-| 1 | 00 import ✅, 01 exploration, 02 pivot + qualité |
+| 1 | 00 import ✅, 01 exploration ✅, 02 pivot + qualité |
 | 2 | 03 épisodes + règle, 04 score comptes et première mesure |
 | 3 | 05 circuits |
 | 4 | 06 score combiné, 07 transposition SAML-D, 08 test UEMOA |
