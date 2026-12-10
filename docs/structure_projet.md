@@ -65,7 +65,7 @@ detection_blanchiment/
       amlworld.py      AMLworld → pivot (+ lecture du fichier des schémas)
       saml_d.py        SAML-D → pivot
     qualite.py         rapport de complétude, bilan des périodes, comptes et tentatives par période
-    episodes.py        file « premier entré, premier sorti » par compte, règle passerelle
+    episodes.py        épisodes par entrée (FIFO ou LIFO), règle passerelle
     circuits.py        suivi inter-comptes, chemins, cycles, éventails, relais
     profils.py         variables par compte, groupes de pairs
     score.py           queues orientées (type ECOD), Isolation Forest, LOF, kNN, combinaison
@@ -87,7 +87,7 @@ Le code vit dans `lbc/` ; les notebooks l'appellent et racontent.
 | 00 | `00_import_donnees` ✅ | téléchargement Kaggle visible, conversion fidèle CSV → Parquet, contrôles, manifeste | `brut/*/*.parquet`, `brut/manifeste_import.json` |
 | 01 | `01_exploration` ✅ | ce que contiennent les jeux : volumes, dates, formats de paiement, schémas, déséquilibre ; raccourcis repérés (ACH, jours 11-18, comptes géants) | constats, `rapport/figures/01_*.png` |
 | 02 | `02_pivot_qualite` ✅ | adaptateurs → modèle pivot (étiquettes rangées à part) ; devise de référence ; rapport de complétude ; règles du découpage | `pivot/*.parquet`, `pivot/manifeste_pivot.json` |
-| 03 | `03_episodes_passerelle` | devenir de chaque entrée ; règle passerelle ; référence n° 1 | épisodes, alertes règle |
+| 03 | `03_episodes_passerelle` ✅ | devenir de chaque entrée (FIFO et LIFO comparés, FIFO retenu) ; règle passerelle réglée sur le train et gelée ; référence n° 1 | `resultats/amlworld_episodes.parquet`, `resultats/regle_passerelle.json` |
 | 04 | `04_score_comptes` | profils, pairs, 4 méthodes non supervisées ; **mesure sans graphe** | score axe 1 |
 | 05 | `05_circuits` | suivi inter-comptes, chemins, formes, (groupes) ; comparaison aux tentatives réelles | variables de graphe |
 | 06 | `06_score_combine` | score axe 1 + graphe ; **mesure du gain** | score final |
@@ -116,6 +116,11 @@ entièrement dans le test).
 ou des délais du jeu, calculé sans étiquettes). Ses paramètres sont choisis **une fois**, sur le train d'AMLworld,
 puis gelés. SAML-D et le jeu UEMOA reçoivent la méthode telle quelle : aucun réglage (question 5).
 
+**Usage des étiquettes, à écrire tel quel dans le rapport** : le score d'un compte se calcule à partir de ses seules
+transactions, sans étiquette. Les étiquettes du **train** servent uniquement à **choisir quelques réglages** (la formule
+du score : seuils relatifs, façon de résumer, convention FIFO/LIFO), comme une banque le ferait avec ses anciens dossiers
+déclarés à la CENTIF. Les étiquettes du test ne servent qu'à la note finale.
+
 **Métriques**
 - aire sous la courbe précision-rappel (adaptée à ~0,1 % de positifs) ;
 - précision et rappel sur les 100 / 500 premiers comptes (ce qu'un analyste peut réellement revoir) ;
@@ -143,6 +148,7 @@ intervalles de confiance par rééchantillonnage.
 | L'axe 2 double le travail | socle obligatoire : chemins + formes + variables de graphe ; groupes et GNN en option |
 | Données synthétiques « trop faciles » | le dire ; montrer les schémas ratés ; transposition sur un 2e jeu |
 | Fuite d'information par les étiquettes | étiquettes hors du score ; découpage temporel |
+| Solde de départ inconnu (10 jours observés : l'essentiel de l'argent sorti était là avant) | FIFO et LIFO (insensible à la taille du solde) comparés sur le train, FIFO retenu ; limite et test de robustesse dans le rapport |
 | Monnaies multiples (USD, GBP, FCFA) | devise de référence par jeu ; seuils relatifs (quantiles), paramètres gelés après AMLworld |
 
 ## 9. Planning (en semaines, à caler sur la date de soutenance)
