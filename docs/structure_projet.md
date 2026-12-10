@@ -64,7 +64,7 @@ detection_blanchiment/
     adaptateurs/
       amlworld.py      AMLworld → pivot (+ lecture du fichier des schémas)
       saml_d.py        SAML-D → pivot
-    qualite.py         rapport de complétude (doublons, dates, montants, couverture)
+    qualite.py         rapport de complétude, bilan des périodes, comptes et tentatives par période
     episodes.py        file « premier entré, premier sorti » par compte, règle passerelle
     circuits.py        suivi inter-comptes, chemins, cycles, éventails, relais
     profils.py         variables par compte, groupes de pairs
@@ -86,7 +86,7 @@ Le code vit dans `lbc/` ; les notebooks l'appellent et racontent.
 |---|---|---|---|
 | 00 | `00_import_donnees` ✅ | téléchargement Kaggle visible, conversion fidèle CSV → Parquet, contrôles, manifeste | `brut/*/*.parquet`, `brut/manifeste_import.json` |
 | 01 | `01_exploration` ✅ | ce que contiennent les jeux : volumes, dates, formats de paiement, schémas, déséquilibre ; raccourcis repérés (ACH, jours 11-18, comptes géants) | constats, `rapport/figures/01_*.png` |
-| 02 | `02_pivot_qualite` | adaptateurs → modèle pivot ; rapport de complétude | `pivot/*.parquet` |
+| 02 | `02_pivot_qualite` ✅ | adaptateurs → modèle pivot (étiquettes rangées à part) ; devise de référence ; rapport de complétude ; règles du découpage | `pivot/*.parquet`, `pivot/manifeste_pivot.json` |
 | 03 | `03_episodes_passerelle` | devenir de chaque entrée ; règle passerelle ; référence n° 1 | épisodes, alertes règle |
 | 04 | `04_score_comptes` | profils, pairs, 4 méthodes non supervisées ; **mesure sans graphe** | score axe 1 |
 | 05 | `05_circuits` | suivi inter-comptes, chemins, formes, (groupes) ; comparaison aux tentatives réelles | variables de graphe |
@@ -105,8 +105,16 @@ Le code vit dans `lbc/` ; les notebooks l'appellent et racontent.
 **Découpage dans le temps** : les réglages (seuils, poids) sont choisis sur la première période,
 les résultats annoncés sur la seconde. Cela évite de régler la méthode sur ce qu'on mesure.
 *AMLworld* : l'activité normale s'arrête le 10/09 ; du 11 au 18, il ne reste que des fins de tentatives
-(59 % de blanchiment, constat A1 du notebook 01). La coupure se fait **à l'intérieur du 1er-10/09** et les
-jours 11-18 sont traités à part, pour ne pas gonfler les scores. Modalités fixées au notebook 02.
+(59 % de blanchiment, constat A1 du notebook 01) : train du 1er au 5/09, test du 6 au 10/09, jours 11-18 écartés.
+*SAML-D* : train jusqu'au 28/02/2023, test ensuite.
+Règles (notebook 02) : le score peut utiliser l'historique de la période train, jamais les étiquettes ;
+positif au test = compte touchant du blanchiment pendant le test ; comptes suspects au train seulement
+écartés de la population évaluée ; rappel par tentative sur les tentatives présentes au test (contrôle :
+entièrement dans le test).
+
+**Seuils relatifs, réglés une seule fois** : tout seuil est exprimé en relatif (quantile des montants
+ou des délais du jeu, calculé sans étiquettes). Ses paramètres sont choisis **une fois**, sur le train d'AMLworld,
+puis gelés. SAML-D et le jeu UEMOA reçoivent la méthode telle quelle : aucun réglage (question 5).
 
 **Métriques**
 - aire sous la courbe précision-rappel (adaptée à ~0,1 % de positifs) ;
@@ -116,7 +124,7 @@ jours 11-18 sont traités à part, pour ne pas gonfler les scores. Modalités fi
 
 **Références de comparaison** : hasard, règle passerelle seule, chaque méthode seule, combinaison.
 
-**Robustesse** : stabilité selon la graine, sensibilité aux seuils (1 M, 80 %, 30 j… adaptés aux devises),
+**Robustesse** : stabilité selon la graine, sensibilité aux seuils (part des montants les plus élevés, 80 %, délai…),
 intervalles de confiance par rééchantillonnage.
 
 ## 7. Résultats attendus pour la soutenance
@@ -135,13 +143,13 @@ intervalles de confiance par rééchantillonnage.
 | L'axe 2 double le travail | socle obligatoire : chemins + formes + variables de graphe ; groupes et GNN en option |
 | Données synthétiques « trop faciles » | le dire ; montrer les schémas ratés ; transposition sur un 2e jeu |
 | Fuite d'information par les étiquettes | étiquettes hors du score ; découpage temporel |
-| Monnaies multiples (AMLworld) | conversion en une devise de référence avant tout seuil |
+| Monnaies multiples (USD, GBP, FCFA) | devise de référence par jeu ; seuils relatifs (quantiles), paramètres gelés après AMLworld |
 
 ## 9. Planning (en semaines, à caler sur la date de soutenance)
 
 | Semaine | Travail |
 |---|---|
-| 1 | 00 import ✅, 01 exploration ✅, 02 pivot + qualité |
+| 1 | 00 import ✅, 01 exploration ✅, 02 pivot + qualité ✅ |
 | 2 | 03 épisodes + règle, 04 score comptes et première mesure |
 | 3 | 05 circuits |
 | 4 | 06 score combiné, 07 transposition SAML-D, 08 test UEMOA |
