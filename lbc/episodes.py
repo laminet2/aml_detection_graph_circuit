@@ -55,6 +55,44 @@ def construire_episodes(tx: pd.DataFrame, attribution: str = "fifo") -> pd.DataF
     attribution : « fifo » (premier entré, premier sorti) ou « lifo » (dernier entré, premier sorti) :
          de quelle entrée vient l'argent qui sort.
     """
+    f = _flux(tx)
+    paires = _paires(f, attribution)
+    return _resumer(paires, f["compte"], f["contrepartie"], f["t"], f["cents"], f["id_tx"], f["periode"],
+                    f["entree"], f["comptes"], f["fin_observation"])
+
+
+def construire_liens(tx: pd.DataFrame, attribution: str = "fifo") -> pd.DataFrame:
+    """Les liens « telle entrée a payé telle sortie » : le suivi de l'argent d'un compte au suivant.
+
+    Une ligne par morceau d'entrée parti dans une sortie : la transaction qui a apporté l'argent
+    (id_tx_entree, sur le compte relais), la transaction qui l'a fait repartir (id_tx_sortie) et le
+    montant concerné. Même convention que les épisodes (le solde de départ ne crée aucun lien).
+    """
+    f = _flux(tx)
+    paires = _paires(f, attribution)
+    e = np.flatnonzero(f["entree"])
+    pos_e = e[paires["entree"].to_numpy()]
+    pos_s = paires["sortie"].to_numpy()
+    return pd.DataFrame({
+        "id_tx_entree": f["id_tx"][pos_e],
+        "id_tx_sortie": f["id_tx"][pos_s],
+        "relais": f["comptes"][f["compte"][pos_e]],
+        "montant": paires["cents"].to_numpy() / 100,
+        "delai_h": (f["t"][pos_s] - f["t"][pos_e]) / 3600,
+    })
+
+
+def _paires(f: dict, attribution: str) -> pd.DataFrame:
+    if attribution == "fifo":
+        return _paires_fifo(f["compte"], f["sens"], f["t"], f["cents"], f["contrepartie"], f["debuts"],
+                            f["groupe"], f["entree"])
+    if attribution == "lifo":
+        return _paires_lifo(f["compte"], f["sens"], f["t"], f["cents"], f["contrepartie"])
+    raise ValueError(f"attribution inconnue : {attribution}")
+
+
+def _flux(tx: pd.DataFrame) -> dict:
+    """Chaque transaction deux fois (entrée du destinataire, sortie de l'émetteur), triée par compte et temps."""
     tx = tx[(tx["periode"] != "hors_periode") & ~tx["auto_virement"]]
     n = len(tx)
     fin_observation = tx["horodatage"].max()
@@ -84,14 +122,9 @@ def construire_episodes(tx: pd.DataFrame, attribution: str = "fifo") -> pd.DataF
     debuts = _debuts_de_groupe(compte)
     groupe = np.repeat(np.arange(len(debuts)), np.diff(np.r_[debuts, len(compte)]))
     entree = sens == 0
-
-    if attribution == "fifo":
-        paires = _paires_fifo(compte, sens, t, cents, contrepartie, debuts, groupe, entree)
-    elif attribution == "lifo":
-        paires = _paires_lifo(compte, sens, t, cents, contrepartie)
-    else:
-        raise ValueError(f"attribution inconnue : {attribution}")
-    return _resumer(paires, compte, contrepartie, t, cents, id_tx, periode, entree, comptes, fin_observation)
+    return {"compte": compte, "contrepartie": contrepartie, "sens": sens, "t": t, "cents": cents,
+            "id_tx": id_tx, "periode": periode, "debuts": debuts, "groupe": groupe, "entree": entree,
+            "comptes": comptes, "fin_observation": fin_observation}
 
 
 def _paires_fifo(compte, sens, t, cents, contrepartie, debuts, groupe, entree) -> pd.DataFrame:
@@ -134,7 +167,7 @@ def _paires_fifo(compte, sens, t, cents, contrepartie, debuts, groupe, entree) -
 
     # Les paires sont rangées par entrée puis dans le temps : on peut cumuler par entrée.
     return pd.DataFrame({"entree": i_ent, "t_sortie": t[s[k]], "cents": part,
-                         "destinataire": contrepartie[s[k]]})
+                         "destinataire": contrepartie[s[k]], "sortie": s[k]})
 
 
 def _paires_lifo(compte, sens, t, cents, contrepartie) -> pd.DataFrame:
@@ -147,7 +180,7 @@ def _paires_lifo(compte, sens, t, cents, contrepartie) -> pd.DataFrame:
     num_entree = (np.cumsum(sens == 0) - 1).tolist()      # n° de l'entrée (dans l'ordre des entrées)
     compte_l, sens_l, t_l = compte.tolist(), sens.tolist(), t.tolist()
     cents_l, cp_l = cents.tolist(), contrepartie.tolist()
-    o_e, o_t, o_c, o_d = [], [], [], []
+    o_e, o_t, o_c, o_d, o_s = [], [], [], [], []
     pile_i, pile_r = [], []                               # entrées présentes et ce qu'il en reste
     precedent = -1
     for x in range(len(compte_l)):
@@ -161,7 +194,7 @@ def _paires_lifo(compte, sens, t, cents, contrepartie) -> pd.DataFrame:
         while reste > 0 and pile_i:
             r = pile_r[-1]
             pris = r if r <= reste else reste
-            o_e.append(pile_i[-1]); o_t.append(t_l[x]); o_c.append(pris); o_d.append(cp_l[x])
+            o_e.append(pile_i[-1]); o_t.append(t_l[x]); o_c.append(pris); o_d.append(cp_l[x]); o_s.append(x)
             reste -= pris
             if pris == r:
                 pile_i.pop(); pile_r.pop()
@@ -169,7 +202,8 @@ def _paires_lifo(compte, sens, t, cents, contrepartie) -> pd.DataFrame:
                 pile_r[-1] = r - pris
         # ce qui reste éventuellement est payé par le solde de départ (aucun épisode)
     paires = pd.DataFrame({"entree": np.array(o_e, dtype=np.int64), "t_sortie": np.array(o_t, dtype=np.int64),
-                           "cents": np.array(o_c, dtype=np.int64), "destinataire": np.array(o_d, dtype=np.int64)})
+                           "cents": np.array(o_c, dtype=np.int64), "destinataire": np.array(o_d, dtype=np.int64),
+                           "sortie": np.array(o_s, dtype=np.int64)})
     return paires.sort_values(["entree", "t_sortie"], kind="stable", ignore_index=True)
 
 
@@ -249,7 +283,7 @@ def seuils(episodes_ref: pd.DataFrame, regle: Passerelle) -> dict:
 
 
 def marquer(episodes: pd.DataFrame, regle: Passerelle, s: dict) -> pd.Series:
-    """Vrai pour les épisodes « passerelle » : gros montant, ressorti en grande partie, vite."""
+    """Vrai pour les épisodes « passerelle » : montant assez gros, part voulue ressortie dans le délai fixé."""
     return ((episodes["montant"] >= s["montant_min"])
             & (episodes[f"delai_{regle.part_ressortie}_h"] <= s["delai_max_h"]))   # NaN -> faux
 

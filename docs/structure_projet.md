@@ -66,7 +66,7 @@ detection_blanchiment/
       saml_d.py        SAML-D → pivot
     qualite.py         rapport de complétude, bilan des périodes, comptes et tentatives par période
     episodes.py        épisodes par entrée (FIFO ou LIFO), règle passerelle
-    circuits.py        suivi inter-comptes, chemins, cycles, éventails, relais
+    circuits.py        liens entre comptes, chemins de relais, formes (rassemblement, dispersion, cycles), voisinage
     profils.py         variables par compte, groupes de pairs
     score.py           queues orientées (type ECOD), Isolation Forest, LOF, kNN, combinaison
     evaluation.py      étiquettes compte / tentative, métriques, stabilité, sensibilité
@@ -89,7 +89,7 @@ Le code vit dans `lbc/` ; les notebooks l'appellent et racontent.
 | 02 | `02_pivot_qualite` ✅ | adaptateurs → modèle pivot (étiquettes rangées à part) ; devise de référence ; rapport de complétude ; règles du découpage | `pivot/*.parquet`, `pivot/manifeste_pivot.json` |
 | 03 | `03_episodes_passerelle` ✅ | devenir de chaque entrée (FIFO et LIFO comparés, FIFO retenu) ; règle passerelle réglée sur le train et gelée ; référence n° 1 | `resultats/amlworld_episodes.parquet`, `resultats/regle_passerelle.json` |
 | 04 | `04_score_comptes` ✅ | portrait de 22 variables, pairs, 4 méthodes non supervisées ; version **fixée à l'avance sans étiquette** (queues orientées + pairs) et version réglée sur le train ; **mesure sans graphe** | `resultats/amlworld_profils_*.parquet`, `amlworld_scores_comptes_test.parquet`, `score_comptes_a_priori.json`, `score_comptes.json` |
-| 05 | `05_circuits` | suivi inter-comptes, chemins, formes, (groupes) ; comparaison aux tentatives réelles | variables de graphe |
+| 05 | `05_circuits` ✅ | liens entrée → sortie (FIFO), chemins de relais en relais, formes (rassemblement, dispersion, cycles), voisinage (« reçoit de comptes classés suspects par le 04 ») ; version **fixée à l'avance sans étiquette** (queues + pairs) ; rôles, tentatives, schémas, chaînes ; groupes de comptes laissés en option | `resultats/score_circuits_a_priori.json` |
 | 06 | `06_score_combine` | score axe 1 + graphe ; **mesure du gain** | score final |
 | 07 | `07_transposition_saml_d` | même chaîne sur SAML-D, sans réglage nouveau | tableau comparatif |
 | 08 | `08_test_uemoa` | jeu synthétique calibré UEMOA (AMLGentex), méthode figée | test final |
@@ -120,6 +120,8 @@ puis gelés. SAML-D et le jeu UEMOA reçoivent la méthode telle quelle : aucun 
 transactions, sans étiquette. Les étiquettes du **train** servent uniquement à **choisir quelques réglages** (la formule
 du score : seuils relatifs, façon de résumer, convention FIFO/LIFO), comme une banque le ferait avec ses anciens dossiers
 déclarés à la CENTIF. Les étiquettes du test ne servent qu'à la note finale.
+
+**Vocabulaire à tenir dans le rapport** : les règles passerelle (03 : 50 % ressortis en au plus 119,7 h ; règle à la main des 04-05 : 80 % en moins de 121,8 h) acceptent presque toute la période de 5 jours. Écrire « fait ressortir 50 % (ou 80 %) d'une entrée dans la période », et non « ressort rapidement ».
 
 **Métriques**
 - aire sous la courbe précision-rappel (adaptée à ~0,1 % de positifs) ;

@@ -23,7 +23,7 @@ VARIABLES = {
     "montant_sorties":   ("activité", "haut", "a envoyé {v} au total", "m", "plus que"),
     "montant_max":       ("activité", "haut", "a fait une opération de {v}", "m", "plus que"),
     "equilibre":         ("activité", "haut", "fait sortir presque autant qu'il reçoit, rapport {v}", "r", "plus que"),
-    "part_passerelle":   ("passage", "haut", "fait ressortir vite {v} de ses entrées", "p", "plus que"),
+    "part_passerelle":   ("passage", "haut", "fait repasser {v} de ses entrées (règle passerelle)", "p", "plus que"),
     "part_ressortie":    ("passage", "haut", "a fait ressortir {v} de l'argent reçu", "p", "plus que"),
     "delai_sortie_h":    ("passage", "bas", "fait ressortir l'argent reçu en {v} en médiane", "h", "plus vite que"),
     "n_emetteurs":       ("contreparties", "haut", "reçoit de {v} comptes différents", "n", "plus que"),

@@ -1,4 +1,5 @@
-"""Quatre méthodes non supervisées pour noter les comptes à partir de leur portrait (lbc.profils).
+"""Quatre méthodes non supervisées pour noter les comptes à partir de leur portrait (lbc.profils)
+ou de leurs variables de circuit (lbc.circuits).
 
 - queues orientées (idée d'ECOD) : pour chaque variable, à quel point le compte est extrême **dans
   le sens suspect**, mesuré par la part des comptes (ou des pairs) au moins aussi extrêmes ;
@@ -17,7 +18,11 @@ import pandas as pd
 from sklearn.ensemble import IsolationForest
 from sklearn.neighbors import LocalOutlierFactor, NearestNeighbors
 
-from lbc.profils import VARIABLES
+from lbc.circuits import VARIABLES_CIRCUIT
+from lbc.profils import VARIABLES as VARIABLES_COMPTE
+
+# Sens suspect et phrase de chaque variable : portrait du compte (04) et circuit (05)
+VARIABLES = {**VARIABLES_COMPTE, **VARIABLES_CIRCUIT}
 
 METHODES = ("queues", "isolation_forest", "lof", "knn")
 
