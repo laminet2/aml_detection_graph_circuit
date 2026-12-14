@@ -88,7 +88,7 @@ Le code vit dans `lbc/` ; les notebooks l'appellent et racontent.
 | 01 | `01_exploration` ✅ | ce que contiennent les jeux : volumes, dates, formats de paiement, schémas, déséquilibre ; raccourcis repérés (ACH, jours 11-18, comptes géants) | constats, `rapport/figures/01_*.png` |
 | 02 | `02_pivot_qualite` ✅ | adaptateurs → modèle pivot (étiquettes rangées à part) ; devise de référence ; rapport de complétude ; règles du découpage | `pivot/*.parquet`, `pivot/manifeste_pivot.json` |
 | 03 | `03_episodes_passerelle` ✅ | devenir de chaque entrée (FIFO et LIFO comparés, FIFO retenu) ; règle passerelle réglée sur le train et gelée ; référence n° 1 | `resultats/amlworld_episodes.parquet`, `resultats/regle_passerelle.json` |
-| 04 | `04_score_comptes` | profils, pairs, 4 méthodes non supervisées ; **mesure sans graphe** | score axe 1 |
+| 04 | `04_score_comptes` ✅ | portrait de 22 variables, pairs, 4 méthodes non supervisées ; version **fixée à l'avance sans étiquette** (queues orientées + pairs) et version réglée sur le train ; **mesure sans graphe** | `resultats/amlworld_profils_*.parquet`, `amlworld_scores_comptes_test.parquet`, `score_comptes_a_priori.json`, `score_comptes.json` |
 | 05 | `05_circuits` | suivi inter-comptes, chemins, formes, (groupes) ; comparaison aux tentatives réelles | variables de graphe |
 | 06 | `06_score_combine` | score axe 1 + graphe ; **mesure du gain** | score final |
 | 07 | `07_transposition_saml_d` | même chaîne sur SAML-D, sans réglage nouveau | tableau comparatif |
@@ -167,3 +167,4 @@ intervalles de confiance par rééchantillonnage.
 La méthode (suivi des entrées, règle passerelle, pairs, queues orientées + Isolation Forest, raisons en phrases)
 est reprise d'une étude interne antérieure, **réécrite ici** pour le modèle pivot.
 Aucune donnée ni aucun résultat de cette étude n'est utilisé.
+

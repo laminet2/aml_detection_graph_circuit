@@ -110,6 +110,26 @@ def rappel_tentatives(tent: pd.DataFrame, haut: pd.Index) -> pd.DataFrame:
     return pd.concat({"principale": principal, "contrôle (entièrement dans la période)": controle}, axis=1)
 
 
+def roles_positifs(tx: pd.DataFrame, etiq: pd.DataFrame, periode: str, pop: pd.DataFrame) -> pd.Series:
+    """Rôle de chaque compte positif dans le blanchiment de la période : relais (reçoit et envoie de
+    l'argent sale), reçoit seulement, envoie seulement."""
+    t = tx[(tx["periode"] == periode) & ~tx["auto_virement"]]
+    lav = t[t["id_tx"].isin(etiq.loc[etiq["blanchiment"], "id_tx"])]
+    recoit, envoie = set(lav["compte_destinataire"]), set(lav["compte_emetteur"])
+    positifs = pop.index[pop["positif"]]
+    est_r, est_e = positifs.isin(list(recoit)), positifs.isin(list(envoie))
+    return pd.Series(np.select([est_r & est_e, est_r], ["relais (reçoit et renvoie)", "reçoit seulement"],
+                               "envoie seulement"), index=positifs, name="rôle")
+
+
+def rappel_par_role(roles: pd.Series, haut: pd.Index) -> pd.DataFrame:
+    """Part des comptes positifs de chaque rôle présents dans le haut du classement."""
+    r = pd.DataFrame({"comptes positifs": roles.value_counts(),
+                      "retrouvés": roles[roles.index.isin(haut)].value_counts()}).fillna(0).astype(int)
+    r["rappel"] = r["retrouvés"] / r["comptes positifs"]
+    return r
+
+
 def rappel_typologies(tx: pd.DataFrame, etiq: pd.DataFrame, periode: str, haut: pd.Index,
                       pop: pd.DataFrame) -> pd.DataFrame:
     """Rappel par typologie au niveau du compte : part des comptes positifs de chaque typologie
