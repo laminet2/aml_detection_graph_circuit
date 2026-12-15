@@ -162,6 +162,26 @@ def variables(t: pd.DataFrame, l: pd.DataFrame, score_compte: pd.Series, part_su
     return v[list(VARIABLES_CIRCUIT)]
 
 
+def dossiers(comptes, t: pd.DataFrame) -> pd.Series:
+    """Regroupe des comptes (le haut d'un classement) en dossiers : deux comptes de la liste reliés
+    par au moins un virement de `t` sont dans le même dossier (composantes connexes).
+
+    Renvoie, pour chaque compte, le numéro de son dossier (0, 1, 2… dans l'ordre de `comptes`).
+    """
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+
+    comptes = pd.Index(comptes)
+    i, j = comptes.get_indexer(t["compte_emetteur"]), comptes.get_indexer(t["compte_destinataire"])
+    garde = (i >= 0) & (j >= 0) & (i != j)
+    n = len(comptes)
+    m = coo_matrix((np.ones(garde.sum()), (i[garde], j[garde])), shape=(n, n))
+    _, etiq = connected_components(m, directed=False)
+    premier = pd.Series(np.arange(n)).groupby(etiq).min()          # numéroter dans l'ordre de la liste
+    ordre = pd.Series(np.arange(len(premier)), index=premier.sort_values().index)
+    return pd.Series(ordre.loc[etiq].to_numpy(), index=comptes, name="dossier")
+
+
 def chaine_exemple(t: pd.DataFrame, l: pd.DataFrame, compte: str, longueur_max: int = 8) -> pd.DataFrame:
     """Une chaîne passant par `compte` : on remonte puis on descend le lien le plus gros à chaque étape."""
     ch = chemins(len(t), l)

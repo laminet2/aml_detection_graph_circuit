@@ -69,7 +69,20 @@ def construire_liens(tx: pd.DataFrame, attribution: str = "fifo") -> pd.DataFram
     montant concerné. Même convention que les épisodes (le solde de départ ne crée aucun lien).
     """
     f = _flux(tx)
+    return _liens(f, _paires(f, attribution))
+
+
+def construire_episodes_et_liens(tx: pd.DataFrame, attribution: str = "fifo") -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Les épisodes et les liens d'un seul passage (utile en LIFO, dont le calcul est lent)."""
+    f = _flux(tx)
     paires = _paires(f, attribution)
+    liens = _liens(f, paires)
+    episodes = _resumer(paires, f["compte"], f["contrepartie"], f["t"], f["cents"], f["id_tx"], f["periode"],
+                        f["entree"], f["comptes"], f["fin_observation"])
+    return episodes, liens
+
+
+def _liens(f: dict, paires: pd.DataFrame) -> pd.DataFrame:
     e = np.flatnonzero(f["entree"])
     pos_e = e[paires["entree"].to_numpy()]
     pos_s = paires["sortie"].to_numpy()

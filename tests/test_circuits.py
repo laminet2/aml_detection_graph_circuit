@@ -123,3 +123,54 @@ def test_dessins_des_trois_dispositions(graphe):
         plt.close(fig)
     with pytest.raises(ValueError):
         g.dessiner_circuit(plt.subplots()[1], t, "etoile")       # centre manquant
+
+
+def test_episodes_et_liens_en_un_passage():
+    ep1 = E.construire_episodes(CIRCUIT, "lifo")
+    l1 = E.construire_liens(CIRCUIT, "lifo")
+    ep2, l2 = E.construire_episodes_et_liens(CIRCUIT, "lifo")
+    pd.testing.assert_frame_equal(ep1, ep2)
+    pd.testing.assert_frame_equal(l1, l2)
+
+
+def test_combiner_et_meilleur_rang():
+    a = pd.Series({"x": 3.0, "y": 1.0})
+    b = pd.Series({"y": 5.0, "z": 2.0})
+    assert S.combiner(a, b).to_dict() == {"x": 3.0, "y": 6.0, "z": 2.0}       # absent = 0 point
+    r = S.meilleur_rang(a, b)
+    assert r["x"] == 1.0 and r["y"] == 1.0 and r["z"] == 0.5
+
+
+def test_dossiers(graphe):
+    t, l = graphe
+    # A, B, D sont dans la liste ; A-B (virement direct) et D-A (virement direct) : un dossier ; F seul
+    d = C.dossiers(["B", "F", "A", "D"], t)
+    assert d["B"] == d["A"] == d["D"] == 0
+    assert d["F"] == 1
+
+
+def test_dessin_libre(graphe):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from lbc import graphiques as g
+
+    t, l = graphe
+    fig, ax = plt.subplots()
+    g.dessiner_circuit(ax, t, "libre", suspects={"D"})
+    assert "100,00 $" in " ".join(x.get_text() for x in ax.texts)
+    plt.close(fig)
+
+
+def test_methode_complete():
+    from lbc import methode as M
+
+    tx = CIRCUIT.assign(montant_paye=CIRCUIT["montant_ref"], famille_paiement="virement",
+                        devise_paiement="US Dollar", change_devise=False,
+                        transfrontalier=pd.array([pd.NA] * len(CIRCUIT), dtype="boolean"))
+    ep, liens = E.construire_episodes_et_liens(tx)
+    r = M.noter_periode(tx, ep, liens, "train", REGLE, E.seuils(ep, REGLE), n_classes=1)
+    assert r["score_combine"].to_dict() == pytest.approx(
+        (r["score_compte"] + r["score_circuit"].reindex(r["score_compte"].index).fillna(0)).to_dict())
+    assert r["circuit"].loc["A", "n_cycles"] == 1
+    assert M.raisons_combinees("A", r).startswith("Classé suspect surtout parce qu'il ")

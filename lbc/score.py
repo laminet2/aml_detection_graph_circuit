@@ -98,6 +98,18 @@ def score_knn(X: np.ndarray, index: pd.Index, k: int = 20, n_ref: int = 20_000, 
     return pd.Series(d.mean(axis=1), index=index, name="score")
 
 
+def combiner(*scores: pd.Series) -> pd.Series:
+    """Somme des points de plusieurs scores « queues » (un compte absent d'un score y vaut 0)."""
+    total = pd.concat(scores, axis=1).fillna(0.0).sum(axis=1)
+    return total.rename("score")
+
+
+def meilleur_rang(*scores: pd.Series) -> pd.Series:
+    """Pour chaque compte, le meilleur de ses rangs en pourcentage (1 = le plus suspect de la liste)."""
+    rangs = pd.concat([s.rank(pct=True) for s in scores], axis=1).fillna(0.0)
+    return rangs.max(axis=1).rename("score")
+
+
 def noter(p: pd.DataFrame, methode: str, pairs: pd.Series | None = None, graine: int = 0) -> pd.Series:
     """Score de chaque compte du portrait `p` avec la méthode demandée."""
     if methode == "queues":

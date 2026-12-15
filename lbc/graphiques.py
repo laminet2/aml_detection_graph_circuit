@@ -145,7 +145,8 @@ def dessiner_circuit(ax, transactions, disposition: str = "chaine", centre: str 
     disposition  : « chaine » (de gauche à droite, dans l'ordre du temps), « cycle » (en cercle,
                    dans l'ordre du temps), « etoile » (le compte `centre` au milieu, ceux qui lui
                    envoient à gauche, ceux à qui il envoie à droite ; une flèche par contrepartie,
-                   avec le nombre de virements et le total).
+                   avec le nombre de virements et le total), « libre » (placement automatique de
+                   NetworkX, pour un dossier de plusieurs comptes reliés).
     suspects     : comptes colorés en orange (par défaut : classés suspects par le score du 04).
     """
     import networkx as nx
@@ -182,13 +183,30 @@ def dessiner_circuit(ax, transactions, disposition: str = "chaine", centre: str 
         for cotes, x in ((gauche, -1.0), (droite, 1.0)):
             for i, c in enumerate(cotes):
                 pos[c] = (x, ((len(cotes) - 1) / 2 - i) * 0.5)
+        # deux lignes de texte par voisin : agrandir la figure s'il y a beaucoup de voisins
+        hauteur = 0.42 * max(len(gauche), len(droite)) + 1.6
+        largeur, actuelle = ax.figure.get_size_inches()
+        if hauteur > actuelle:
+            ax.figure.set_size_inches(largeur, hauteur)
         G.remove_nodes_from([c for c in list(G.nodes) if c not in pos])
+    elif disposition == "libre":
+        agg = t.groupby(["compte_emetteur", "compte_destinataire"]).agg(
+            n=("montant_ref", "size"), total=("montant_ref", "sum"), premier=("horodatage", "min"))
+        for (e, d), r in agg.iterrows():
+            G.add_edge(e, d)
+            etiquettes[(e, d)] = (f"{_montant(r['total'], devise)}\n{r['premier']:%d/%m %Hh%M}" if r["n"] == 1
+                                  else f"{int(r['n'])} virements\n{_montant(r['total'], devise)}")
+        pos = {c: (float(x), float(y)) for c, (x, y) in nx.kamada_kawai_layout(G).items()}
     else:
         raise ValueError(f"disposition inconnue : {disposition}")
 
     suspects = set(suspects)
-    couleurs = [SERIE_2 if c in suspects else (SERIE_1 if c == centre else GRIS_NOEUD) for c in G.nodes]
-    nx.draw_networkx_nodes(G, pos, ax=ax, node_color=couleurs, node_size=380, edgecolors=ENCRE_2, linewidths=0.6)
+    # le compte étudié reste bleu ; s'il est aussi suspect, il prend un anneau orange
+    couleurs = [SERIE_1 if c == centre else (SERIE_2 if c in suspects else GRIS_NOEUD) for c in G.nodes]
+    bords = [SERIE_2 if (c == centre and c in suspects) else ENCRE_2 for c in G.nodes]
+    epaisseurs = [3.0 if (c == centre and c in suspects) else 0.6 for c in G.nodes]
+    nx.draw_networkx_nodes(G, pos, ax=ax, node_color=couleurs, node_size=380, edgecolors=bords,
+                           linewidths=epaisseurs)
     nx.draw_networkx_edges(G, pos, ax=ax, edge_color=ENCRE_2, arrows=True, arrowsize=13, width=1.2,
                            node_size=380, connectionstyle="arc3,rad=0.0")
 
@@ -196,6 +214,9 @@ def dessiner_circuit(ax, transactions, disposition: str = "chaine", centre: str 
     for c, (x, y) in pos.items():
         if disposition == "chaine":
             ax.text(x, y - 0.12, c, rotation=30, ha="right", va="top", fontsize=7.5, color=ENCRE)
+        elif disposition == "libre":
+            ax.text(x, y + 0.09, c, ha="center", va="bottom", fontsize=7.5, color=ENCRE,
+                    fontweight="bold" if c == centre else "normal")
         elif disposition == "cycle":
             ha = "left" if x > 0.3 else ("right" if x < -0.3 else "center")
             ax.text(x * 1.18 + {"left": 0.05, "right": -0.05, "center": 0}[ha], y * 1.18, c, ha=ha,
@@ -213,6 +234,10 @@ def dessiner_circuit(ax, transactions, disposition: str = "chaine", centre: str 
         (x1, y1), (x2, y2) = pos[u], pos[v]
         if disposition == "chaine":
             xm, ym = (x1 + x2) / 2, 0.1
+        elif disposition == "libre":
+            if len(etiquettes) > 12:
+                continue
+            xm, ym = (x1 + x2) / 2, (y1 + y2) / 2
         elif disposition == "cycle":
             xm, ym = (x1 + x2) / 2 * 1.08, (y1 + y2) / 2 * 1.08
         ax.text(xm, ym, texte, ha="center", va="bottom" if disposition == "chaine" else "center",
@@ -221,8 +246,10 @@ def dessiner_circuit(ax, transactions, disposition: str = "chaine", centre: str 
     legende = [Line2D([], [], marker="o", ls="", ms=8, mfc=SERIE_2, mec=ENCRE_2, label=nom_suspects),
                Line2D([], [], marker="o", ls="", ms=8, mfc=GRIS_NOEUD, mec=ENCRE_2, label="autre compte")]
     if centre is not None:
-        legende.insert(0, Line2D([], [], marker="o", ls="", ms=8, mfc=SERIE_1, mec=ENCRE_2,
-                                 label=f"compte étudié ({centre})"))
+        aussi = centre in suspects
+        legende.insert(0, Line2D([], [], marker="o", ls="", ms=8, mfc=SERIE_1,
+                                 mec=SERIE_2 if aussi else ENCRE_2, mew=2.5 if aussi else 0.6,
+                                 label=f"compte étudié ({centre})" + (", lui aussi classé suspect" if aussi else "")))
     ax.legend(handles=legende, loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=len(legende),
               fontsize=8, frameon=False)
     ax.set_axis_off()

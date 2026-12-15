@@ -90,8 +90,8 @@ Le code vit dans `lbc/` ; les notebooks l'appellent et racontent.
 | 03 | `03_episodes_passerelle` ✅ | devenir de chaque entrée (FIFO et LIFO comparés, FIFO retenu) ; règle passerelle réglée sur le train et gelée ; référence n° 1 | `resultats/amlworld_episodes.parquet`, `resultats/regle_passerelle.json` |
 | 04 | `04_score_comptes` ✅ | portrait de 22 variables, pairs, 4 méthodes non supervisées ; version **fixée à l'avance sans étiquette** (queues orientées + pairs) et version réglée sur le train ; **mesure sans graphe** | `resultats/amlworld_profils_*.parquet`, `amlworld_scores_comptes_test.parquet`, `score_comptes_a_priori.json`, `score_comptes.json` |
 | 05 | `05_circuits` ✅ | liens entrée → sortie (FIFO), chemins de relais en relais, formes (rassemblement, dispersion, cycles), voisinage (« reçoit de comptes classés suspects par le 04 ») ; version **fixée à l'avance sans étiquette** (queues + pairs) ; rôles, tentatives, schémas, chaînes ; groupes de comptes laissés en option | `resultats/score_circuits_a_priori.json` |
-| 06 | `06_score_combine` | score axe 1 + graphe ; **mesure du gain** | score final |
-| 07 | `07_transposition_saml_d` | même chaîne sur SAML-D, sans réglage nouveau | tableau comparatif |
+| 06 | `06_score_combine` ✅ | score du compte + score du circuit (somme, **fixée à l'avance**) ; méthode complète dans `lbc/methode.py` ; **mesure du gain** (test : 0,067 contre 0,050) ; contrôle sans voisinage ; stabilité sur le train ; 8 variantes de sensibilité ; dossiers (limite : un dossier de 496 comptes) ; cas raté, faux positif | `resultats/score_combine_a_priori.json`, `rapport/figures/06_*.png` |
+| 07 | `07_transposition_saml_d` ✅ | méthode **gelée** (`lbc/gel.py`, empreintes vérifiées au démarrage) appliquée à SAML-D sans retouche ; 3 critères annoncés à l'avance, tous atteints (le 2e de justesse) ; rappel par schéma au niveau du compte ; comparaison AMLworld ↔ SAML-D | `resultats/methode_gelee.json`, `transposition_saml_d_a_priori.json`, `rapport/figures/07_*.png` |
 | 08 | `08_test_uemoa` | jeu synthétique calibré UEMOA (AMLGentex), méthode figée | test final |
 | 09 | `09_plafond_supervise` *(option)* | modèle supervisé (gradient boosting) | plafond |
 | 10 | `10_synthese` | figures et tableaux du rapport | rapport |
@@ -120,6 +120,12 @@ puis gelés. SAML-D et le jeu UEMOA reçoivent la méthode telle quelle : aucun 
 transactions, sans étiquette. Les étiquettes du **train** servent uniquement à **choisir quelques réglages** (la formule
 du score : seuils relatifs, façon de résumer, convention FIFO/LIFO), comme une banque le ferait avec ses anciens dossiers
 déclarés à la CENTIF. Les étiquettes du test ne servent qu'à la note finale.
+
+**Statut du test AMLworld, à écrire tel quel dans le rapport** : la période de test d'AMLworld (6-10/09) a été regardée à chaque notebook (03 à 06), et ses résultats ont orienté les étapes suivantes (par exemple, le voisinage du 05 a été ajouté parce que le 04 ratait les comptes qui reçoivent seulement). Chaque choix est daté dans les fichiers « fixés à l'avance », mais les chiffres AMLworld sont ceux du **jeu de construction** et sont sans doute un peu optimistes. Les preuves au sens strict sont **SAML-D (07)** et le **jeu UEMOA (08)** : la méthode (`lbc/methode.py` et les réglages des fichiers « a priori ») est gelée, avec une empreinte du code, avant tout calcul sur ces jeux.
+
+**Dossiers d'alertes, à écrire tel quel dans le rapport** : la règle fixée à l'avance (comptes du top 1 % reliés par au moins un virement) donne 1 141 comptes isolés et un dossier de 496 comptes (74 positifs) ; la règle plus stricte (argent suivi) le ramène à 326. Les dossiers sont un **outil de tri** (par où commencer), **pas** des dossiers prêts pour une déclaration de soupçon. Le découpage plus fin (une chaîne ou un cycle par dossier) est une perspective.
+
+**Résultat SAML-D (07), à écrire tel quel** : score combiné 13,4 fois le hasard (aire 0,097) ; précision des 100 premiers 52 % contre 19 % pour le compte seul ; mais sur l'aire, la combinaison ne fait qu'égaler le compte seul (0,0975 contre 0,0972) : le graphe améliore le haut de la liste, pas le classement d'ensemble. Limite majeure pour l'UEMOA : smurfing (2 %) et retraits d'espèces (0,7 %) presque invisibles, faute de virement à suivre. Le délai médian du relais vaut 2 864 h sur SAML-D (122 h sur AMLworld).
 
 **Vocabulaire à tenir dans le rapport** : les règles passerelle (03 : 50 % ressortis en au plus 119,7 h ; règle à la main des 04-05 : 80 % en moins de 121,8 h) acceptent presque toute la période de 5 jours. Écrire « fait ressortir 50 % (ou 80 %) d'une entrée dans la période », et non « ressort rapidement ».
 
