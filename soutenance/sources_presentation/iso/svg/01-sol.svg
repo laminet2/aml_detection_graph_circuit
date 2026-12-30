@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="01-sol">
+<path id="plateforme/gauche" d="M247.164 516.4L877.614 880.4V857L247.164 493V516.4Z" fill="#CDD0D5" stroke-width="0.6" stroke-linejoin="round" stroke="#CDD0D5"/>
+<path id="plateforme/droite" d="M1350.45 607.4L877.612 880.4V857L1350.45 584V607.4Z" fill="#ABAEB2" stroke-width="0.6" stroke-linejoin="round" stroke="#ABAEB2"/>
+<path id="plateforme/dessus" d="M720.004 220L1350.45 584L877.614 857L247.164 493L720.004 220Z" fill="#EEF2F7" stroke-width="0.6" stroke-linejoin="round" stroke="#EEF2F7"/>
+</g>
+</svg>

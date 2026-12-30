@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="03-agent">
+<path id="kiosque/gauche" d="M386.763 443.6L490.343 503.4V420.2L386.763 360.4V443.6Z" fill="#C86024" stroke-width="0.6" stroke-linejoin="round" stroke="#C86024"/>
+<path id="kiosque/droite" d="M589.407 446.2L490.337 503.4V420.2L589.407 363V446.2Z" fill="#A7511E" stroke-width="0.6" stroke-linejoin="round" stroke="#A7511E"/>
+<path id="kiosque/dessus" d="M485.833 303.2L589.413 363L490.343 420.2L386.763 360.4L485.833 303.2Z" fill="#E8702A" stroke-width="0.6" stroke-linejoin="round" stroke="#E8702A"/>
+<path id="comptoir/gauche" d="M373.254 412.4L467.824 467V460.76L373.254 406.16V412.4Z" fill="#DBDBDB" stroke-width="0.6" stroke-linejoin="round" stroke="#DBDBDB"/>
+<path id="comptoir/droite" d="M485.831 456.6L467.821 467V460.76L485.831 450.36V456.6Z" fill="#B8B8B8" stroke-width="0.6" stroke-linejoin="round" stroke="#B8B8B8"/>
+<path id="comptoir/dessus" d="M391.274 395.76L485.834 450.36L467.824 460.76L373.254 406.16L391.274 395.76Z" fill="white" stroke-width="0.6" stroke-linejoin="round" stroke="white"/>
+<path id="auvent/gauche" d="M368.75 360.4L490.34 430.6V420.2L368.75 350V360.4Z" fill="#DBDBDB" stroke-width="0.6" stroke-linejoin="round" stroke="#DBDBDB"/>
+<path id="auvent/droite" d="M607.417 363L490.337 430.6V420.2L607.417 352.6V363Z" fill="#B8B8B8" stroke-width="0.6" stroke-linejoin="round" stroke="#B8B8B8"/>
+<path id="auvent/dessus" d="M485.83 282.4L607.42 352.6L490.34 420.2L368.75 350L485.83 282.4Z" fill="white" stroke-width="0.6" stroke-linejoin="round" stroke="white"/>
+<path id="enseigne/gauche" d="M476.827 329.2L530.867 360.4V321.4L476.827 290.2V329.2Z" fill="#111C34" stroke-width="0.6" stroke-linejoin="round" stroke="#111C34"/>
+<path id="enseigne/droite" d="M544.376 352.6L530.866 360.4V321.4L544.376 313.6V352.6Z" fill="#0E182C" stroke-width="0.6" stroke-linejoin="round" stroke="#0E182C"/>
+<path id="enseigne/dessus" d="M490.337 282.4L544.377 313.6L530.867 321.4L476.827 290.2L490.337 282.4Z" fill="#14213D" stroke-width="0.6" stroke-linejoin="round" stroke="#14213D"/>
+<path id="enseigne-logo/gauche" d="M486.284 326.34L517.814 344.54V326.34L486.284 308.14V326.34Z" fill="#C86024" stroke-width="0.6" stroke-linejoin="round" stroke="#C86024"/>
+<path id="enseigne-logo/droite" d="M519.606 343.5L517.806 344.54V326.34L519.606 325.3V343.5Z" fill="#A7511E" stroke-width="0.6" stroke-linejoin="round" stroke="#A7511E"/>
+<path id="enseigne-logo/dessus" d="M488.094 307.1L519.614 325.3L517.814 326.34L486.284 308.14L488.094 307.1Z" fill="#E8702A" stroke-width="0.6" stroke-linejoin="round" stroke="#E8702A"/>
+</g>
+</svg>

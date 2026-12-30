@@ -1,0 +1,31 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="02-banque">
+<path id="marches/gauche" d="M575.898 344.8L783.038 464.4V451.4L575.898 331.8V344.8Z" fill="#AEB2B9" stroke-width="0.6" stroke-linejoin="round" stroke="#AEB2B9"/>
+<path id="marches/droite" d="M945.165 370.8L783.045 464.4V451.4L945.165 357.8V370.8Z" fill="#92959B" stroke-width="0.6" stroke-linejoin="round" stroke="#92959B"/>
+<path id="marches/dessus" d="M738.008 238.2L945.158 357.8L783.038 451.4L575.898 331.8L738.008 238.2Z" fill="#CACFD7" stroke-width="0.6" stroke-linejoin="round" stroke="#CACFD7"/>
+<path id="corps/gauche" d="M602.917 331.8L783.037 435.8V316.2L602.917 212.2V331.8Z" fill="#DBDBDB" stroke-width="0.6" stroke-linejoin="round" stroke="#DBDBDB"/>
+<path id="corps/droite" d="M918.145 357.8L783.045 435.8V316.2L918.145 238.2V357.8Z" fill="#B8B8B8" stroke-width="0.6" stroke-linejoin="round" stroke="#B8B8B8"/>
+<path id="corps/dessus" d="M738.007 134.2L918.137 238.2L783.037 316.2L602.917 212.2L738.007 134.2Z" fill="white" stroke-width="0.6" stroke-linejoin="round" stroke="white"/>
+<path id="colonne-0/gauche" d="M600.665 346.1L615.975 354.94V235.34L600.665 226.5V346.1Z" fill="#AEBCD4" stroke-width="0.6" stroke-linejoin="round" stroke="#AEBCD4"/>
+<path id="colonne-0/droite" d="M629.486 347.14L615.976 354.94V235.34L629.486 227.54V347.14Z" fill="#919EB1" stroke-width="0.6" stroke-linejoin="round" stroke="#919EB1"/>
+<path id="colonne-0/dessus" d="M614.165 218.7L629.485 227.54L615.975 235.34L600.665 226.5L614.165 218.7Z" fill="#CADBF6" stroke-width="0.6" stroke-linejoin="round" stroke="#CADBF6"/>
+<path id="colonne-1/gauche" d="M645.697 372.1L661.007 380.94V261.34L645.697 252.5V372.1Z" fill="#AEBCD4" stroke-width="0.6" stroke-linejoin="round" stroke="#AEBCD4"/>
+<path id="colonne-1/droite" d="M674.518 373.14L661.008 380.94V261.34L674.518 253.54V373.14Z" fill="#919EB1" stroke-width="0.6" stroke-linejoin="round" stroke="#919EB1"/>
+<path id="colonne-1/dessus" d="M659.207 244.7L674.517 253.54L661.007 261.34L645.697 252.5L659.207 244.7Z" fill="#CADBF6" stroke-width="0.6" stroke-linejoin="round" stroke="#CADBF6"/>
+<path id="colonne-2/gauche" d="M690.729 398.1L706.039 406.94V287.34L690.729 278.5V398.1Z" fill="#AEBCD4" stroke-width="0.6" stroke-linejoin="round" stroke="#AEBCD4"/>
+<path id="colonne-2/droite" d="M719.55 399.14L706.04 406.94V287.34L719.55 279.54V399.14Z" fill="#919EB1" stroke-width="0.6" stroke-linejoin="round" stroke="#919EB1"/>
+<path id="colonne-2/dessus" d="M704.239 270.7L719.549 279.54L706.039 287.34L690.729 278.5L704.239 270.7Z" fill="#CADBF6" stroke-width="0.6" stroke-linejoin="round" stroke="#CADBF6"/>
+<path id="colonne-3/gauche" d="M735.761 424.1L751.071 432.94V313.34L735.761 304.5V424.1Z" fill="#AEBCD4" stroke-width="0.6" stroke-linejoin="round" stroke="#AEBCD4"/>
+<path id="colonne-3/droite" d="M764.582 425.14L751.072 432.94V313.34L764.582 305.54V425.14Z" fill="#919EB1" stroke-width="0.6" stroke-linejoin="round" stroke="#919EB1"/>
+<path id="colonne-3/dessus" d="M749.271 296.7L764.581 305.54L751.071 313.34L735.761 304.5L749.271 296.7Z" fill="#CADBF6" stroke-width="0.6" stroke-linejoin="round" stroke="#CADBF6"/>
+<path id="corniche/gauche" d="M575.898 217.4L774.038 331.8V313.6L575.898 199.2V217.4Z" fill="#111C34" stroke-width="0.6" stroke-linejoin="round" stroke="#111C34"/>
+<path id="corniche/droite" d="M936.148 238.2L774.038 331.8V313.6L936.148 220V238.2Z" fill="#0E182C" stroke-width="0.6" stroke-linejoin="round" stroke="#0E182C"/>
+<path id="corniche/dessus" d="M738.008 105.6L936.148 220L774.038 313.6L575.898 199.2L738.008 105.6Z" fill="#14213D" stroke-width="0.6" stroke-linejoin="round" stroke="#14213D"/>
+<path id="attique/gauche" d="M629.936 199.2L774.036 282.4V251.2L629.936 168V199.2Z" fill="#111C34" stroke-width="0.6" stroke-linejoin="round" stroke="#111C34"/>
+<path id="attique/droite" d="M882.118 220L774.038 282.4V251.2L882.118 188.8V220Z" fill="#0E182C" stroke-width="0.6" stroke-linejoin="round" stroke="#0E182C"/>
+<path id="attique/dessus" d="M738.006 105.6L882.116 188.8L774.036 251.2L629.936 168L738.006 105.6Z" fill="#14213D" stroke-width="0.6" stroke-linejoin="round" stroke="#14213D"/>
+<path id="embleme/gauche" d="M682.173 226.24L718.203 247.04V226.24L682.173 205.44V226.24Z" fill="#D0982D" stroke-width="0.6" stroke-linejoin="round" stroke="#D0982D"/>
+<path id="embleme/droite" d="M719.999 246L718.199 247.04V226.24L719.999 225.2V246Z" fill="#AE7F25" stroke-width="0.6" stroke-linejoin="round" stroke="#AE7F25"/>
+<path id="embleme/dessus" d="M683.973 204.4L720.003 225.2L718.203 226.24L682.173 205.44L683.973 204.4Z" fill="#F2B134" stroke-width="0.6" stroke-linejoin="round" stroke="#F2B134"/>
+</g>
+</svg>

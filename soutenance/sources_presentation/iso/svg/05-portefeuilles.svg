@@ -1,0 +1,28 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="05-portefeuilles">
+<path id="tel-1/gauche" d="M571.394 664.6L611.924 688V680.72L571.394 657.32V664.6Z" fill="#111C34" stroke-width="0.6" stroke-linejoin="round" stroke="#111C34"/>
+<path id="tel-1/droite" d="M679.473 649L611.923 688V680.72L679.473 641.72V649Z" fill="#0E182C" stroke-width="0.6" stroke-linejoin="round" stroke="#0E182C"/>
+<path id="tel-1/dessus" d="M638.944 618.32L679.474 641.72L611.924 680.72L571.394 657.32L638.944 618.32Z" fill="#14213D" stroke-width="0.6" stroke-linejoin="round" stroke="#14213D"/>
+<path id="tel-1/ecran/gauche" d="M584.003 655.24L615.533 673.44V672.4L584.003 654.2V655.24Z" fill="#245FBC" stroke-width="0.6" stroke-linejoin="round" stroke="#245FBC"/>
+<path id="tel-1/ecran/droite" d="M669.556 642.24L615.526 673.44V672.4L669.556 641.2V642.24Z" fill="#1E509E" stroke-width="0.6" stroke-linejoin="round" stroke="#1E509E"/>
+<path id="tel-1/ecran/dessus" d="M638.043 623L669.563 641.2L615.533 672.4L584.003 654.2L638.043 623Z" fill="#2A6FDB" stroke-width="0.6" stroke-linejoin="round" stroke="#2A6FDB"/>
+<path id="tel-2/gauche" d="M819.07 714L859.6 737.4V730.12L819.07 706.72V714Z" fill="#111C34" stroke-width="0.6" stroke-linejoin="round" stroke="#111C34"/>
+<path id="tel-2/droite" d="M927.149 698.4L859.599 737.4V730.12L927.149 691.12V698.4Z" fill="#0E182C" stroke-width="0.6" stroke-linejoin="round" stroke="#0E182C"/>
+<path id="tel-2/dessus" d="M886.62 667.72L927.15 691.12L859.6 730.12L819.07 706.72L886.62 667.72Z" fill="#14213D" stroke-width="0.6" stroke-linejoin="round" stroke="#14213D"/>
+<path id="tel-2/ecran/gauche" d="M831.679 704.64L863.199 722.84V721.8L831.679 703.6V704.64Z" fill="#245FBC" stroke-width="0.6" stroke-linejoin="round" stroke="#245FBC"/>
+<path id="tel-2/ecran/droite" d="M917.242 691.64L863.202 722.84V721.8L917.242 690.6V691.64Z" fill="#1E509E" stroke-width="0.6" stroke-linejoin="round" stroke="#1E509E"/>
+<path id="tel-2/ecran/dessus" d="M885.719 672.4L917.239 690.6L863.199 721.8L831.679 703.6L885.719 672.4Z" fill="#2A6FDB" stroke-width="0.6" stroke-linejoin="round" stroke="#2A6FDB"/>
+<path id="tel-3/gauche" d="M1075.75 649L1116.28 672.4V665.12L1075.75 641.72V649Z" fill="#111C34" stroke-width="0.6" stroke-linejoin="round" stroke="#111C34"/>
+<path id="tel-3/droite" d="M1183.83 633.4L1116.28 672.4V665.12L1183.83 626.12V633.4Z" fill="#0E182C" stroke-width="0.6" stroke-linejoin="round" stroke="#0E182C"/>
+<path id="tel-3/dessus" d="M1143.3 602.72L1183.83 626.12L1116.28 665.12L1075.75 641.72L1143.3 602.72Z" fill="#14213D" stroke-width="0.6" stroke-linejoin="round" stroke="#14213D"/>
+<path id="tel-3/ecran/gauche" d="M1088.36 639.64L1119.88 657.84V656.8L1088.36 638.6V639.64Z" fill="#245FBC" stroke-width="0.6" stroke-linejoin="round" stroke="#245FBC"/>
+<path id="tel-3/ecran/droite" d="M1173.92 626.64L1119.88 657.84V656.8L1173.92 625.6V626.64Z" fill="#1E509E" stroke-width="0.6" stroke-linejoin="round" stroke="#1E509E"/>
+<path id="tel-3/ecran/dessus" d="M1142.4 607.4L1173.92 625.6L1119.88 656.8L1088.36 638.6L1142.4 607.4Z" fill="#2A6FDB" stroke-width="0.6" stroke-linejoin="round" stroke="#2A6FDB"/>
+<rect id="pieces-1/cote" x="789.685" y="581.4" width="40.758" height="18.2" fill="#C28E2A"/>
+<ellipse id="pieces-1/bas" cx="810.064" cy="599.6" rx="20.379" ry="11.7661" fill="#C28E2A"/>
+<ellipse id="pieces-1/haut" cx="810.064" cy="581.4" rx="20.379" ry="11.7661" fill="#F2B134"/>
+<rect id="pieces-2/cote" x="800.943" y="610.26" width="40.758" height="11.44" fill="#C28E2A"/>
+<ellipse id="pieces-2/bas" cx="821.322" cy="621.7" rx="20.379" ry="11.7661" fill="#C28E2A"/>
+<ellipse id="pieces-2/haut" cx="821.322" cy="610.26" rx="20.379" ry="11.7661" fill="#F2B134"/>
+</g>
+</svg>

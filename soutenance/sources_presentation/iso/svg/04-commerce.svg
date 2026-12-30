@@ -1,0 +1,34 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="04-commerce">
+<path id="boutique/gauche" d="M918.141 490.4L1035.22 558V469.6L918.141 402V490.4Z" fill="#648BC7" stroke-width="0.6" stroke-linejoin="round" stroke="#648BC7"/>
+<path id="boutique/droite" d="M1143.3 495.6L1035.22 558V469.6L1143.3 407.2V495.6Z" fill="#5474A7" stroke-width="0.6" stroke-linejoin="round" stroke="#5474A7"/>
+<path id="boutique/dessus" d="M1026.22 339.6L1143.3 407.2L1035.22 469.6L918.141 402L1026.22 339.6Z" fill="#75A1E8" stroke-width="0.6" stroke-linejoin="round" stroke="#75A1E8"/>
+<path id="porte/gauche" d="M933.902 502.1L974.432 525.5V465.7L933.902 442.3V502.1Z" fill="#111C34" stroke-width="0.6" stroke-linejoin="round" stroke="#111C34"/>
+<path id="porte/droite" d="M976.681 524.2L974.431 525.5V465.7L976.681 464.4V524.2Z" fill="#0E182C" stroke-width="0.6" stroke-linejoin="round" stroke="#0E182C"/>
+<path id="porte/dessus" d="M936.152 441L976.682 464.4L974.432 465.7L933.902 442.3L936.152 441Z" fill="#14213D" stroke-width="0.6" stroke-linejoin="round" stroke="#14213D"/>
+<path id="vitrine/gauche" d="M983.437 502.1L1019.46 522.9V486.5L983.437 465.7V502.1Z" fill="#B7C3D5" stroke-width="0.6" stroke-linejoin="round" stroke="#B7C3D5"/>
+<path id="vitrine/droite" d="M1021.71 521.6L1019.46 522.9V486.5L1021.71 485.2V521.6Z" fill="#99A3B2" stroke-width="0.6" stroke-linejoin="round" stroke="#99A3B2"/>
+<path id="vitrine/dessus" d="M985.687 464.4L1021.71 485.2L1019.46 486.5L983.437 465.7L985.687 464.4Z" fill="#D4E2F8" stroke-width="0.6" stroke-linejoin="round" stroke="#D4E2F8"/>
+<path id="store-0/gauche" d="M886.618 412.4L908.228 424.88V418.12L886.618 405.64V412.4Z" fill="#C86024" stroke-width="0.6" stroke-linejoin="round" stroke="#C86024"/>
+<path id="store-0/droite" d="M933.004 410.58L908.234 424.88V418.12L933.004 403.82V410.58Z" fill="#A7511E" stroke-width="0.6" stroke-linejoin="round" stroke="#A7511E"/>
+<path id="store-0/dessus" d="M911.388 391.34L932.998 403.82L908.228 418.12L886.618 405.64L911.388 391.34Z" fill="#E8702A" stroke-width="0.6" stroke-linejoin="round" stroke="#E8702A"/>
+<path id="store-1/gauche" d="M908.234 424.88L929.854 437.36V430.6L908.234 418.12V424.88Z" fill="#DBDBDB" stroke-width="0.6" stroke-linejoin="round" stroke="#DBDBDB"/>
+<path id="store-1/droite" d="M954.619 423.06L929.849 437.36V430.6L954.619 416.3V423.06Z" fill="#B8B8B8" stroke-width="0.6" stroke-linejoin="round" stroke="#B8B8B8"/>
+<path id="store-1/dessus" d="M933.004 403.82L954.624 416.3L929.854 430.6L908.234 418.12L933.004 403.82Z" fill="white" stroke-width="0.6" stroke-linejoin="round" stroke="white"/>
+<path id="store-2/gauche" d="M929.849 437.36L951.459 449.84V443.08L929.849 430.6V437.36Z" fill="#C86024" stroke-width="0.6" stroke-linejoin="round" stroke="#C86024"/>
+<path id="store-2/droite" d="M976.234 435.54L951.464 449.84V443.08L976.234 428.78V435.54Z" fill="#A7511E" stroke-width="0.6" stroke-linejoin="round" stroke="#A7511E"/>
+<path id="store-2/dessus" d="M954.619 416.3L976.229 428.78L951.459 443.08L929.849 430.6L954.619 416.3Z" fill="#E8702A" stroke-width="0.6" stroke-linejoin="round" stroke="#E8702A"/>
+<path id="store-3/gauche" d="M951.464 449.84L973.084 462.32V455.56L951.464 443.08V449.84Z" fill="#DBDBDB" stroke-width="0.6" stroke-linejoin="round" stroke="#DBDBDB"/>
+<path id="store-3/droite" d="M997.85 448.02L973.08 462.32V455.56L997.85 441.26V448.02Z" fill="#B8B8B8" stroke-width="0.6" stroke-linejoin="round" stroke="#B8B8B8"/>
+<path id="store-3/dessus" d="M976.234 428.78L997.854 441.26L973.084 455.56L951.464 443.08L976.234 428.78Z" fill="white" stroke-width="0.6" stroke-linejoin="round" stroke="white"/>
+<path id="store-4/gauche" d="M973.08 462.32L994.7 474.8V468.04L973.08 455.56V462.32Z" fill="#C86024" stroke-width="0.6" stroke-linejoin="round" stroke="#C86024"/>
+<path id="store-4/droite" d="M1019.46 460.5L994.695 474.8V468.04L1019.46 453.74V460.5Z" fill="#A7511E" stroke-width="0.6" stroke-linejoin="round" stroke="#A7511E"/>
+<path id="store-4/dessus" d="M997.85 441.26L1019.46 453.74L994.7 468.04L973.08 455.56L997.85 441.26Z" fill="#E8702A" stroke-width="0.6" stroke-linejoin="round" stroke="#E8702A"/>
+<path id="store-5/gauche" d="M994.695 474.8L1016.31 487.28V480.52L994.695 468.04V474.8Z" fill="#DBDBDB" stroke-width="0.6" stroke-linejoin="round" stroke="#DBDBDB"/>
+<path id="store-5/droite" d="M1041.08 472.98L1016.31 487.28V480.52L1041.08 466.22V472.98Z" fill="#B8B8B8" stroke-width="0.6" stroke-linejoin="round" stroke="#B8B8B8"/>
+<path id="store-5/dessus" d="M1019.46 453.74L1041.08 466.22L1016.31 480.52L994.695 468.04L1019.46 453.74Z" fill="white" stroke-width="0.6" stroke-linejoin="round" stroke="white"/>
+<path id="toit/gauche" d="M911.386 391.34L1041.98 466.74V460.5L911.386 385.1V391.34Z" fill="#DBDBDB" stroke-width="0.6" stroke-linejoin="round" stroke="#DBDBDB"/>
+<path id="toit/droite" d="M1156.81 400.44L1041.98 466.74V460.5L1156.81 394.2V400.44Z" fill="#B8B8B8" stroke-width="0.6" stroke-linejoin="round" stroke="#B8B8B8"/>
+<path id="toit/dessus" d="M1026.22 318.8L1156.81 394.2L1041.98 460.5L911.386 385.1L1026.22 318.8Z" fill="white" stroke-width="0.6" stroke-linejoin="round" stroke="white"/>
+</g>
+</svg>
